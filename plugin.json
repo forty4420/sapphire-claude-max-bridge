@@ -1,0 +1,52 @@
+{
+  "name": "claude-max-bridge",
+  "version": "1.0.0",
+  "description": "Route Sapphire chat through Claude CLI (Max/Pro subscription) instead of paying for API tokens",
+  "short_name": "Claude Max Bridge",
+  "author": "Michael Adams",
+  "icon": "🔌",
+  "url": "https://github.com/forty4420/sapphire-claude-max-bridge",
+  "priority": 5,
+  "default_enabled": true,
+  "capabilities": {
+    "hooks": {
+      "pre_chat": "hooks/intercept.py"
+    },
+    "settings": [
+      {
+        "key": "enabled",
+        "type": "boolean",
+        "label": "Enable CLI Provider",
+        "default": true,
+        "help": "When enabled, all chat messages route through Claude CLI instead of the API"
+      },
+      {
+        "key": "model",
+        "type": "string",
+        "label": "Model",
+        "default": "sonnet",
+        "widget": "select",
+        "options": [
+          {"label": "Sonnet", "value": "sonnet"},
+          {"label": "Opus", "value": "opus"},
+          {"label": "Haiku", "value": "haiku"}
+        ],
+        "help": "Which Claude model to use via CLI"
+      },
+      {
+        "key": "max_turns",
+        "type": "number",
+        "label": "Max Turns",
+        "default": 1,
+        "help": "Max agentic turns (0 = no tool use, 1 = single response)"
+      },
+      {
+        "key": "timeout",
+        "type": "number",
+        "label": "Timeout (seconds)",
+        "default": 300,
+        "help": "Maximum time to wait for CLI response"
+      }
+    ]
+  }
+}
